@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER STUDIOS | Cinematic Realities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white font-sans overflow-x-hidden selection:bg-white/20">
+    
+    <!-- Background Video (Persistent) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <video
+            id="bg-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            class="absolute inset-0 w-full h-full object-cover z-0 opacity-40 scale-105 transition-transform duration-[3000ms] ease-out"
+        >
+            <source src="https://res.cloudinary.com/dfonotyfb/video/upload/v1775585556/dds3_1_rqhg7x.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black z-10"></div>
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-50 flex items-center justify-between px-6 py-6 md:px-12 md:py-8">
+        <a href="#" data-route="home" class="text-lg md:text-xl font-medium tracking-tighter cursor-pointer">
+            AETHER<span class="font-light opacity-50">STUDIOS</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.2em] text-white/70">
+            <a href="#" data-route="experience" class="nav-link hover:text-white transition-colors">Experience</a>
+            <a href="#" data-route="portfolio" class="nav-link hover:text-white transition-colors">Portfolio</a>
+            <a href="#" data-route="about" class="nav-link hover:text-white transition-colors">About</a>
+            <a href="#" data-route="contact" class="nav-link px-5 py-2 border border-white/20 rounded-full hover:bg-white hover:text-black transition-all duration-500">
+                Contact
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="content-area">
+        <!-- Content will be injected here by JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-50 border-t border-white/5 bg-black/50 backdrop-blur-md px-8 py-12 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <p class="text-xs font-medium uppercase tracking-[0.3em] text-white/40">
+                    Developed and Programmed by
+                </p>
+                <h3 class="text-xl font-light tracking-tight">Amr Khaled</h3>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="https://3mrkhaled.success-marketing.sa" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group" title="Portfolio">
+                    <i data-lucide="globe" class="w-5 h-5 text-white/60 group-hover:text-white"></i>
+                </a>
+                <a href="https://wa.me/967730720770" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group" title="WhatsApp">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-white/60 group-hover:text-white"></i>
+                </a>
+                <a href="mailto:amorianm1@gmail.com" class="p-3 rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group" title="Email">
+                    <i data-lucide="mail" class="w-5 h-5 text-white/60 group-hover:text-white"></i>
+                </a>
+                <a href="https://x.com/3An3m" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group" title="X (Twitter)">
+                    <i data-lucide="twitter" class="w-5 h-5 text-white/60 group-hover:text-white"></i>
+                </a>
+                <a href="https://www.instagram.com/3mori_?igsh=cTU5bDcyZWVvaTd2" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group" title="Instagram">
+                    <i data-lucide="instagram" class="w-5 h-5 text-white/60 group-hover:text-white"></i>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/20">
+                <span>© MMXXIV</span>
+                <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                <span>All Rights Reserved</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Film Grain Effect -->
+    <div class="pointer-events-none fixed inset-0 z-40 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
+
+    <!-- Showreel Modal -->
+    <div id="video-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-12 bg-black/95 backdrop-blur-xl opacity-0 transition-opacity duration-500">
+        <button id="close-modal" class="absolute top-8 right-8 text-white/50 hover:text-white transition-colors z-[110]">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <div id="modal-content" class="relative w-full max-w-6xl aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 transform scale-90 transition-transform duration-500">
+            <video id="modal-video" controls class="w-full h-full object-cover">
+                <source src="https://res.cloudinary.com/dfonotyfb/video/upload/v1775585556/dds3_1_rqhg7x.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
